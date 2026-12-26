@@ -1,0 +1,1276 @@
+{
+  "id": "6b2e1cfe37583f708f85bd07",
+  "fullName": "containerd/containerd",
+  "status": "done",
+  "stage": "Writing the report",
+  "startedAt": "2026-12-25T07:36:30.998Z",
+  "finishedAt": "2026-12-25T07:36:50.395Z",
+  "failure": null,
+  "report": {
+    "outcome": "scored",
+    "score": 87,
+    "grade": "Healthy",
+    "penalties": {
+      "flaky": 5,
+      "unneeded": 7,
+      "setup": 1
+    },
+    "minutesWasted": 170.08333333333331,
+    "minutesCouldSave": 45.17857142857143,
+    "coverage": {
+      "from": "2026-12-24T21:29:26.000Z",
+      "to": "2026-12-25T07:30:41.000Z",
+      "finishedRuns": 76,
+      "uncheckedRuns": 0,
+      "sampledRuns": 20
+    },
+    "fixes": [
+      {
+        "type": "flaky",
+        "workflowName": "CI",
+        "title": "Fix the likely random failures of \"E2E / Kubernetes Node\" in CI",
+        "advice": "2 runs failed and then passed on a re-run of the same commit, so the code was likely not the cause. Look for tests that depend on timing, order or the network.",
+        "minutesSaved": 91.96666666666667,
+        "evidence": [
+          {
+            "runId": 51726502698,
+            "url": "https://github.com/containerd/containerd/actions/runs/51726502698/attempts/1",
+            "minutes": 48.766666666666666
+          },
+          {
+            "runId": 51714667481,
+            "url": "https://github.com/containerd/containerd/actions/runs/51714667481/attempts/1",
+            "minutes": 43.2
+          }
+        ]
+      },
+      {
+        "type": "unneeded",
+        "workflowName": "Fuzzing",
+        "title": "Cancel outdated runs of Fuzzing",
+        "advice": "These runs kept going after a newer commit replaced them. Add a \"concurrency\" group with \"cancel-in-progress: true\" to the workflow file.",
+        "minutesSaved": 63.53333333333333,
+        "evidence": [
+          {
+            "runId": 51708651890,
+            "url": "https://github.com/containerd/containerd/actions/runs/51708651890",
+            "minutes": 16.016666666666666
+          },
+          {
+            "runId": 51745351449,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745351449",
+            "minutes": 15.983333333333333
+          },
+          {
+            "runId": 51745440496,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745440496",
+            "minutes": 13.7
+          },
+          {
+            "runId": 51681936147,
+            "url": "https://github.com/containerd/containerd/actions/runs/51681936147",
+            "minutes": 9.483333333333333
+          },
+          {
+            "runId": 51682836198,
+            "url": "https://github.com/containerd/containerd/actions/runs/51682836198",
+            "minutes": 8.35
+          }
+        ]
+      },
+      {
+        "type": "setup",
+        "workflowName": "CI",
+        "title": "Speed up 2 setup steps in CI, starting with \"Run ./src/github.com/containerd/containerd/.github/actions/windows-setup\"",
+        "advice": "Setup like this likely only prepares the job, and takes a large part of it. If it downloads or builds the same things every time, cache them between runs. The estimate assumes that caching saves half of the setup time.",
+        "minutesSaved": 34.25,
+        "evidence": [
+          {
+            "runId": 51726502698,
+            "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952551768",
+            "minutes": 4.566666666666666
+          }
+        ]
+      },
+      {
+        "type": "setup",
+        "workflowName": "CodeQL Scan",
+        "title": "Speed up the \"Run sudo apt-get install -y libseccomp-dev\" step in CodeQL Scan",
+        "advice": "Setup like this likely only prepares the job, and takes a large part of it. If it downloads or builds the same things every time, cache them between runs. The estimate assumes that caching saves half of the setup time.",
+        "minutesSaved": 10.92857142857143,
+        "evidence": [
+          {
+            "runId": 51745351484,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745351484/job/159965616543",
+            "minutes": 1.2333333333333334
+          }
+        ]
+      },
+      {
+        "type": "unneeded",
+        "workflowName": "Release",
+        "title": "Cancel outdated runs of Release",
+        "advice": "These runs kept going after a newer commit replaced them. Add a \"concurrency\" group with \"cancel-in-progress: true\" to the workflow file.",
+        "minutesSaved": 8.05,
+        "evidence": [
+          {
+            "runId": 51745351498,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745351498",
+            "minutes": 3.15
+          },
+          {
+            "runId": 51745440478,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745440478",
+            "minutes": 3.033333333333333
+          },
+          {
+            "runId": 51708651906,
+            "url": "https://github.com/containerd/containerd/actions/runs/51708651906",
+            "minutes": 1.8666666666666667
+          }
+        ]
+      },
+      {
+        "type": "unneeded",
+        "workflowName": "CodeQL Scan",
+        "title": "Cancel outdated runs of CodeQL Scan",
+        "advice": "These runs kept going after a newer commit replaced them. Add a \"concurrency\" group with \"cancel-in-progress: true\" to the workflow file.",
+        "minutesSaved": 6.533333333333333,
+        "evidence": [
+          {
+            "runId": 51745351484,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745351484",
+            "minutes": 2.65
+          },
+          {
+            "runId": 51745440516,
+            "url": "https://github.com/containerd/containerd/actions/runs/51745440516",
+            "minutes": 2.6
+          },
+          {
+            "runId": 51708652027,
+            "url": "https://github.com/containerd/containerd/actions/runs/51708652027",
+            "minutes": 1.2833333333333334
+          }
+        ]
+      }
+    ],
+    "flaky": {
+      "runs": [
+        {
+          "runId": 51726502698,
+          "commitSha": "09cb69bc402fe36291f186e092a40c82ec7c692e",
+          "failedAttempts": [
+            1
+          ],
+          "wastedMinutes": 48.766666666666666
+        },
+        {
+          "runId": 51714667481,
+          "commitSha": "38e3443e2a62f3555764f2e901a211bcb2e0d2f7",
+          "failedAttempts": [
+            1
+          ],
+          "wastedMinutes": 43.2
+        }
+      ],
+      "totalWastedMinutes": 91.96666666666667,
+      "failedJobs": [
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "E2E / Kubernetes Node",
+          "count": 1,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159905290672"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "runsc (gVisor) integration (cgroupfs)",
+          "count": 1,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159906466882"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",
+          "count": 1,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159906467020"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",
+          "count": 1,
+          "url": "https://github.com/containerd/containerd/actions/runs/51714667481/job/159867834571"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "VM integration (fedora-45, cgroupfs, runc)",
+          "count": 1,
+          "url": "https://github.com/containerd/containerd/actions/runs/51714667481/job/159867834605"
+        }
+      ]
+    },
+    "unneeded": {
+      "runs": [
+        {
+          "runId": 51745440516,
+          "newerRunId": 51745552884,
+          "workflowId": 1294966,
+          "workflowName": "CodeQL Scan",
+          "url": "https://github.com/containerd/containerd/actions/runs/51745440516",
+          "wastedMinutes": 2.6
+        },
+        {
+          "runId": 51745440496,
+          "newerRunId": 51745552872,
+          "workflowId": 28263710,
+          "workflowName": "Fuzzing",
+          "url": "https://github.com/containerd/containerd/actions/runs/51745440496",
+          "wastedMinutes": 13.7
+        },
+        {
+          "runId": 51745440478,
+          "newerRunId": 51745552914,
+          "workflowId": 1412342,
+          "workflowName": "Release",
+          "url": "https://github.com/containerd/containerd/actions/runs/51745440478",
+          "wastedMinutes": 3.033333333333333
+        },
+        {
+          "runId": 51745351498,
+          "newerRunId": 51745440478,
+          "workflowId": 1412342,
+          "workflowName": "Release",
+          "url": "https://github.com/containerd/containerd/actions/runs/51745351498",
+          "wastedMinutes": 3.15
+        },
+        {
+          "runId": 51745351484,
+          "newerRunId": 51745440516,
+          "workflowId": 1294966,
+          "workflowName": "CodeQL Scan",
+          "url": "https://github.com/containerd/containerd/actions/runs/51745351484",
+          "wastedMinutes": 2.65
+        },
+        {
+          "runId": 51745351449,
+          "newerRunId": 51745440496,
+          "workflowId": 28263710,
+          "workflowName": "Fuzzing",
+          "url": "https://github.com/containerd/containerd/actions/runs/51745351449",
+          "wastedMinutes": 15.983333333333333
+        },
+        {
+          "runId": 51708652027,
+          "newerRunId": 51708938674,
+          "workflowId": 1294966,
+          "workflowName": "CodeQL Scan",
+          "url": "https://github.com/containerd/containerd/actions/runs/51708652027",
+          "wastedMinutes": 1.2833333333333334
+        },
+        {
+          "runId": 51708651906,
+          "newerRunId": 51708938678,
+          "workflowId": 1412342,
+          "workflowName": "Release",
+          "url": "https://github.com/containerd/containerd/actions/runs/51708651906",
+          "wastedMinutes": 1.8666666666666667
+        },
+        {
+          "runId": 51708651890,
+          "newerRunId": 51708938617,
+          "workflowId": 28263710,
+          "workflowName": "Fuzzing",
+          "url": "https://github.com/containerd/containerd/actions/runs/51708651890",
+          "wastedMinutes": 16.016666666666666
+        },
+        {
+          "runId": 51682836198,
+          "newerRunId": 51684144372,
+          "workflowId": 28263710,
+          "workflowName": "Fuzzing",
+          "url": "https://github.com/containerd/containerd/actions/runs/51682836198",
+          "wastedMinutes": 8.35
+        },
+        {
+          "runId": 51681936147,
+          "newerRunId": 51682836198,
+          "workflowId": 28263710,
+          "workflowName": "Fuzzing",
+          "url": "https://github.com/containerd/containerd/actions/runs/51681936147",
+          "wastedMinutes": 9.483333333333333
+        }
+      ],
+      "totalWastedMinutes": 78.11666666666666
+    },
+    "setup": {
+      "flagged": [
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "Windows Integration (windows-2022, cgroupfs)",
+          "stepName": "Run ./src/github.com/containerd/containerd/.github/actions/windows-setup",
+          "medianSeconds": 274,
+          "shareOfJob": 0.20014609203798392,
+          "runId": 51726502698,
+          "exampleSeconds": 274,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952551768"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "Dependencies",
+          "stepName": "Run script/setup/install-dev-tools",
+          "medianSeconds": 127,
+          "shareOfJob": 0.7888198757763976,
+          "runId": 51726502698,
+          "exampleSeconds": 127,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952589001"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "Protobuf",
+          "stepName": "Run script/setup/install-dev-tools",
+          "medianSeconds": 114,
+          "shareOfJob": 0.8769230769230769,
+          "runId": 51726502698,
+          "exampleSeconds": 114,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952550625"
+        },
+        {
+          "workflowId": 1294966,
+          "workflowName": "CodeQL Scan",
+          "jobName": "CodeQL-Build",
+          "stepName": "Run sudo apt-get install -y libseccomp-dev",
+          "medianSeconds": 74,
+          "shareOfJob": 0.3756345177664975,
+          "runId": 51745351484,
+          "exampleSeconds": 74,
+          "url": "https://github.com/containerd/containerd/actions/runs/51745351484/job/159965616543"
+        }
+      ],
+      "slowestSteps": [
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "E2E (sandbox shim) / Kubernetes Node",
+          "stepName": "Run Node E2E Tests",
+          "medianSeconds": 1935,
+          "shareOfJob": 0.8708370837083709,
+          "runId": 51726502698,
+          "exampleSeconds": 1935,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952594330"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "E2E / Kubernetes Node",
+          "stepName": "Run Node E2E Tests",
+          "medianSeconds": 1870,
+          "shareOfJob": 0.8404494382022472,
+          "runId": 51726502698,
+          "exampleSeconds": 1870,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952548916"
+        },
+        {
+          "workflowId": 962330,
+          "workflowName": "CI",
+          "jobName": "VM integration (fedora-45, cgroupfs, runc)",
+          "stepName": "test-cri (sandbox shim)",
+          "medianSeconds": 732,
+          "shareOfJob": 0.2756024096385542,
+          "runId": 51726502698,
+          "exampleSeconds": 732,
+          "url": "https://github.com/containerd/containerd/actions/runs/51726502698/job/159952609638"
+        }
+      ]
+    },
+    "workflows": [
+      {
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "runs": 15,
+        "successRate": 0.375,
+        "medianMinutes": 37.25,
+        "longestMinutes": 49.86666666666667,
+        "totalMinutes": 514.4333333333333
+      },
+      {
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "runs": 16,
+        "successRate": 1,
+        "medianMinutes": 17.525,
+        "longestMinutes": 18.766666666666666,
+        "totalMinutes": 272.2
+      },
+      {
+        "workflowId": 38631176,
+        "workflowName": "Windows Hyper-V Periodic Tests",
+        "runs": 1,
+        "successRate": 0,
+        "medianMinutes": null,
+        "longestMinutes": null,
+        "totalMinutes": 95.81666666666666
+      },
+      {
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "runs": 18,
+        "successRate": 1,
+        "medianMinutes": 4.025,
+        "longestMinutes": 4.433333333333334,
+        "totalMinutes": 72.53333333333335
+      },
+      {
+        "workflowId": 15814172,
+        "workflowName": "Windows Periodic Tests",
+        "runs": 1,
+        "successRate": 1,
+        "medianMinutes": 69.86666666666666,
+        "longestMinutes": 69.86666666666666,
+        "totalMinutes": 69.86666666666666
+      },
+      {
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "runs": 18,
+        "successRate": 1,
+        "medianMinutes": 3.4416666666666664,
+        "longestMinutes": 4.283333333333333,
+        "totalMinutes": 63.73333333333332
+      },
+      {
+        "workflowId": 34966,
+        "workflowName": "Nightly",
+        "runs": 1,
+        "successRate": 1,
+        "medianMinutes": 6.733333333333333,
+        "longestMinutes": 6.733333333333333,
+        "totalMinutes": 6.733333333333333
+      },
+      {
+        "workflowId": 408636477,
+        "workflowName": "Release support",
+        "runs": 3,
+        "successRate": 1,
+        "medianMinutes": 0.4,
+        "longestMinutes": 0.4166666666666667,
+        "totalMinutes": 1.1833333333333333
+      },
+      {
+        "workflowId": 78878241,
+        "workflowName": "Links",
+        "runs": 1,
+        "successRate": 0,
+        "medianMinutes": null,
+        "longestMinutes": null,
+        "totalMinutes": 1.0666666666666667
+      },
+      {
+        "workflowId": 35386283,
+        "workflowName": "Scorecards supply-chain security",
+        "runs": 1,
+        "successRate": 1,
+        "medianMinutes": 0.7166666666666667,
+        "longestMinutes": 0.7166666666666667,
+        "totalMinutes": 0.7166666666666667
+      },
+      {
+        "workflowId": 67233922,
+        "workflowName": "Close stale issues and PRs",
+        "runs": 1,
+        "successRate": 1,
+        "medianMinutes": 0.35,
+        "longestMinutes": 0.35,
+        "totalMinutes": 0.35
+      }
+    ],
+    "timeline": [
+      {
+        "runId": 51670253956,
+        "attempt": 1,
+        "workflowId": 408636477,
+        "workflowName": "Release support",
+        "startedAt": "2026-12-24T21:29:26.000Z",
+        "minutes": 0.36666666666666664,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51670253956/attempts/1"
+      },
+      {
+        "runId": 51674579757,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-24T22:00:50.000Z",
+        "minutes": 15.866666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51674579757/attempts/1"
+      },
+      {
+        "runId": 51674579806,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-24T22:00:50.000Z",
+        "minutes": 3.466666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51674579806/attempts/1"
+      },
+      {
+        "runId": 51674579814,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-24T22:00:50.000Z",
+        "minutes": 4.1,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51674579814/attempts/1"
+      },
+      {
+        "runId": 51674579965,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-24T22:00:50.000Z",
+        "minutes": 47.93333333333333,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51674579965/attempts/1"
+      },
+      {
+        "runId": 51681936043,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-24T22:54:56.000Z",
+        "minutes": 3.933333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51681936043/attempts/1"
+      },
+      {
+        "runId": 51681936045,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-24T22:54:56.000Z",
+        "minutes": 4.016666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51681936045/attempts/1"
+      },
+      {
+        "runId": 51681936147,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-24T22:54:56.000Z",
+        "minutes": 16.35,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51681936147/attempts/1"
+      },
+      {
+        "runId": 51681936250,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-24T22:54:56.000Z",
+        "minutes": 7.333333333333333,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51681936250/attempts/1"
+      },
+      {
+        "runId": 51682836032,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-24T23:01:48.000Z",
+        "minutes": 4.033333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51682836032/attempts/1"
+      },
+      {
+        "runId": 51682836081,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-24T23:01:48.000Z",
+        "minutes": 10.133333333333333,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51682836081/attempts/1"
+      },
+      {
+        "runId": 51682836095,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-24T23:01:48.000Z",
+        "minutes": 3.283333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51682836095/attempts/1"
+      },
+      {
+        "runId": 51682836198,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-24T23:01:48.000Z",
+        "minutes": 18,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51682836198/attempts/1"
+      },
+      {
+        "runId": 51684144269,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-24T23:11:27.000Z",
+        "minutes": 3.45,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51684144269/attempts/1"
+      },
+      {
+        "runId": 51684144372,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-24T23:11:27.000Z",
+        "minutes": 17.783333333333335,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51684144372/attempts/1"
+      },
+      {
+        "runId": 51684144394,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-24T23:11:27.000Z",
+        "minutes": 43.6,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51684144394/attempts/1"
+      },
+      {
+        "runId": 51684144450,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-24T23:11:27.000Z",
+        "minutes": 4.2,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51684144450/attempts/1"
+      },
+      {
+        "runId": 51690645320,
+        "attempt": 1,
+        "workflowId": 34966,
+        "workflowName": "Nightly",
+        "startedAt": "2026-12-25T00:01:55.000Z",
+        "minutes": 6.733333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51690645320/attempts/1"
+      },
+      {
+        "runId": 51691493933,
+        "attempt": 1,
+        "workflowId": 78878241,
+        "workflowName": "Links",
+        "startedAt": "2026-12-25T00:08:23.000Z",
+        "minutes": 1.0666666666666667,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51691493933/attempts/1"
+      },
+      {
+        "runId": 51691516557,
+        "attempt": 1,
+        "workflowId": 408636477,
+        "workflowName": "Release support",
+        "startedAt": "2026-12-25T00:08:33.000Z",
+        "minutes": 0.4,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51691516557/attempts/1"
+      },
+      {
+        "runId": 51691754729,
+        "attempt": 1,
+        "workflowId": 67233922,
+        "workflowName": "Close stale issues and PRs",
+        "startedAt": "2026-12-25T00:10:22.000Z",
+        "minutes": 0.35,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51691754729/attempts/1"
+      },
+      {
+        "runId": 51698606084,
+        "attempt": 1,
+        "workflowId": 38631176,
+        "workflowName": "Windows Hyper-V Periodic Tests",
+        "startedAt": "2026-12-25T01:03:16.000Z",
+        "minutes": 95.81666666666666,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51698606084/attempts/1"
+      },
+      {
+        "runId": 51699455098,
+        "attempt": 1,
+        "workflowId": 15814172,
+        "workflowName": "Windows Periodic Tests",
+        "startedAt": "2026-12-25T01:09:51.000Z",
+        "minutes": 69.86666666666666,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51699455098/attempts/1"
+      },
+      {
+        "runId": 51700037154,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T01:14:15.000Z",
+        "minutes": 17.766666666666666,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51700037154/attempts/1"
+      },
+      {
+        "runId": 51700037189,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T01:14:15.000Z",
+        "minutes": 29.05,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51700037189/attempts/1"
+      },
+      {
+        "runId": 51700037212,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T01:14:15.000Z",
+        "minutes": 3.4166666666666665,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51700037212/attempts/1"
+      },
+      {
+        "runId": 51700037248,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T01:14:15.000Z",
+        "minutes": 3.816666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51700037248/attempts/1"
+      },
+      {
+        "runId": 51703717619,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T01:42:47.000Z",
+        "minutes": 3.9,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51703717619/attempts/1"
+      },
+      {
+        "runId": 51703717622,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T01:42:47.000Z",
+        "minutes": 17.366666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51703717622/attempts/1"
+      },
+      {
+        "runId": 51703717654,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T01:42:47.000Z",
+        "minutes": 4.283333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51703717654/attempts/1"
+      },
+      {
+        "runId": 51703717753,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T01:42:47.000Z",
+        "minutes": 39.15,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51703717753/attempts/1"
+      },
+      {
+        "runId": 51706688064,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T02:06:15.000Z",
+        "minutes": 5.383333333333334,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51706688064/attempts/1"
+      },
+      {
+        "runId": 51707378536,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T02:11:44.000Z",
+        "minutes": 4.133333333333334,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707378536/attempts/1"
+      },
+      {
+        "runId": 51707378583,
+        "attempt": 1,
+        "workflowId": 35386283,
+        "workflowName": "Scorecards supply-chain security",
+        "startedAt": "2026-12-25T02:11:44.000Z",
+        "minutes": 0.7166666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707378583/attempts/1"
+      },
+      {
+        "runId": 51707378584,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T02:11:44.000Z",
+        "minutes": 3.95,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707378584/attempts/1"
+      },
+      {
+        "runId": 51707948417,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T02:16:05.000Z",
+        "minutes": 3.75,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707948417/attempts/1"
+      },
+      {
+        "runId": 51707948527,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T02:16:05.000Z",
+        "minutes": 49.333333333333336,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707948527/attempts/1"
+      },
+      {
+        "runId": 51707948554,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T02:16:05.000Z",
+        "minutes": 17.95,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707948554/attempts/1"
+      },
+      {
+        "runId": 51707948590,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T02:16:05.000Z",
+        "minutes": 4.05,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51707948590/attempts/1"
+      },
+      {
+        "runId": 51708651890,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T02:21:33.000Z",
+        "minutes": 18.25,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708651890/attempts/1"
+      },
+      {
+        "runId": 51708651906,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T02:21:33.000Z",
+        "minutes": 4.1,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708651906/attempts/1"
+      },
+      {
+        "runId": 51708652027,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T02:21:33.000Z",
+        "minutes": 3.5166666666666666,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708652027/attempts/1"
+      },
+      {
+        "runId": 51708652106,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T02:21:33.000Z",
+        "minutes": 2.6,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708652106/attempts/1"
+      },
+      {
+        "runId": 51708938617,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T02:23:47.000Z",
+        "minutes": 18.766666666666666,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708938617/attempts/1"
+      },
+      {
+        "runId": 51708938674,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T02:23:47.000Z",
+        "minutes": 4.166666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708938674/attempts/1"
+      },
+      {
+        "runId": 51708938678,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T02:23:47.000Z",
+        "minutes": 4.433333333333334,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708938678/attempts/1"
+      },
+      {
+        "runId": 51708938752,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T02:23:47.000Z",
+        "minutes": 49.68333333333333,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51708938752/attempts/1"
+      },
+      {
+        "runId": 51714667421,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T03:08:59.000Z",
+        "minutes": 4.15,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51714667421/attempts/1"
+      },
+      {
+        "runId": 51714667481,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T03:08:59.000Z",
+        "minutes": 43.2,
+        "result": "flaky",
+        "url": "https://github.com/containerd/containerd/actions/runs/51714667481/attempts/1"
+      },
+      {
+        "runId": 51714667491,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T03:08:59.000Z",
+        "minutes": 16.366666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51714667491/attempts/1"
+      },
+      {
+        "runId": 51714667511,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T03:08:59.000Z",
+        "minutes": 3.4166666666666665,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51714667511/attempts/1"
+      },
+      {
+        "runId": 51714667481,
+        "attempt": 2,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T04:22:20.000Z",
+        "minutes": 49.86666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51714667481/attempts/2"
+      },
+      {
+        "runId": 51726502622,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T04:43:53.000Z",
+        "minutes": 17.833333333333332,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51726502622/attempts/1"
+      },
+      {
+        "runId": 51726502657,
+        "attempt": 1,
+        "workflowId": 408636477,
+        "workflowName": "Release support",
+        "startedAt": "2026-12-25T04:43:53.000Z",
+        "minutes": 0.4166666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51726502657/attempts/1"
+      },
+      {
+        "runId": 51726502676,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T04:43:53.000Z",
+        "minutes": 3.1,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51726502676/attempts/1"
+      },
+      {
+        "runId": 51726502698,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T04:43:53.000Z",
+        "minutes": 48.766666666666666,
+        "result": "flaky",
+        "url": "https://github.com/containerd/containerd/actions/runs/51726502698/attempts/1"
+      },
+      {
+        "runId": 51726502728,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T04:43:53.000Z",
+        "minutes": 4.233333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51726502728/attempts/1"
+      },
+      {
+        "runId": 51741204431,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T06:40:01.000Z",
+        "minutes": 4.016666666666667,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51741204431/attempts/1"
+      },
+      {
+        "runId": 51741204434,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T06:40:01.000Z",
+        "minutes": 3.6666666666666665,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51741204434/attempts/1"
+      },
+      {
+        "runId": 51741204450,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T06:40:01.000Z",
+        "minutes": 48.88333333333333,
+        "result": "failed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51741204450/attempts/1"
+      },
+      {
+        "runId": 51741205186,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T06:40:01.000Z",
+        "minutes": 16.583333333333332,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51741205186/attempts/1"
+      },
+      {
+        "runId": 51726502698,
+        "attempt": 2,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T06:40:33.000Z",
+        "minutes": 37.25,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51726502698/attempts/2"
+      },
+      {
+        "runId": 51744071360,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T07:02:14.000Z",
+        "minutes": 14.433333333333334,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51744071360/attempts/1"
+      },
+      {
+        "runId": 51744071399,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T07:02:14.000Z",
+        "minutes": 4.1,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51744071399/attempts/1"
+      },
+      {
+        "runId": 51744071599,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T07:02:14.000Z",
+        "minutes": 3.433333333333333,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51744071599/attempts/1"
+      },
+      {
+        "runId": 51745351449,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T07:11:54.000Z",
+        "minutes": 16.666666666666668,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745351449/attempts/1"
+      },
+      {
+        "runId": 51745351484,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T07:11:54.000Z",
+        "minutes": 3.3333333333333335,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745351484/attempts/1"
+      },
+      {
+        "runId": 51745351498,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T07:11:54.000Z",
+        "minutes": 3.8333333333333335,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745351498/attempts/1"
+      },
+      {
+        "runId": 51745351615,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T07:11:54.000Z",
+        "minutes": 1.05,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745351615/attempts/1"
+      },
+      {
+        "runId": 51745440478,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T07:12:35.000Z",
+        "minutes": 3.8666666666666667,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745440478/attempts/1"
+      },
+      {
+        "runId": 51745440496,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T07:12:35.000Z",
+        "minutes": 14.533333333333333,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745440496/attempts/1"
+      },
+      {
+        "runId": 51745440516,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T07:12:35.000Z",
+        "minutes": 3.433333333333333,
+        "result": "outdated",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745440516/attempts/1"
+      },
+      {
+        "runId": 51745440585,
+        "attempt": 1,
+        "workflowId": 962330,
+        "workflowName": "CI",
+        "startedAt": "2026-12-25T07:12:35.000Z",
+        "minutes": 1.2166666666666666,
+        "result": "cancelled",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745440585/attempts/1"
+      },
+      {
+        "runId": 51745552872,
+        "attempt": 1,
+        "workflowId": 28263710,
+        "workflowName": "Fuzzing",
+        "startedAt": "2026-12-25T07:13:25.000Z",
+        "minutes": 17.683333333333334,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745552872/attempts/1"
+      },
+      {
+        "runId": 51745552884,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T07:13:25.000Z",
+        "minutes": 2.9166666666666665,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745552884/attempts/1"
+      },
+      {
+        "runId": 51745552914,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T07:13:25.000Z",
+        "minutes": 3.9166666666666665,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51745552914/attempts/1"
+      },
+      {
+        "runId": 51747814574,
+        "attempt": 1,
+        "workflowId": 1412342,
+        "workflowName": "Release",
+        "startedAt": "2026-12-25T07:30:41.000Z",
+        "minutes": 3.9,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51747814574/attempts/1"
+      },
+      {
+        "runId": 51747814682,
+        "attempt": 1,
+        "workflowId": 1294966,
+        "workflowName": "CodeQL Scan",
+        "startedAt": "2026-12-25T07:30:41.000Z",
+        "minutes": 2.95,
+        "result": "passed",
+        "url": "https://github.com/containerd/containerd/actions/runs/51747814682/attempts/1"
+      }
+    ]
+  }
+}

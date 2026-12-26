@@ -1,0 +1,1628 @@
+{
+  "outcome": "scored",
+  "score": 41,
+  "grade": "Unhealthy",
+  "penalties": {
+    "flaky": 30,
+    "unneeded": 4,
+    "setup": 25
+  },
+  "minutesWasted": 231,
+  "minutesCouldSave": 195,
+  "coverage": {
+    "from": "2026-12-20T08:30:00.000Z",
+    "to": "2026-12-22T06:30:00.000Z",
+    "finishedRuns": 100,
+    "uncheckedRuns": 0,
+    "sampledRuns": 20
+  },
+  "fixes": [
+    {
+      "type": "setup",
+      "workflowName": "CI",
+      "title": "Speed up the \"Install dependencies\" step in CI",
+      "advice": "Setup like this likely only prepares the job, and takes a large part of it. If it downloads or builds the same things every time, cache them between runs. The estimate assumes that caching saves half of the setup time.",
+      "minutesSaved": 119.16666666666666,
+      "evidence": [
+        {
+          "runId": 1091,
+          "url": "https://github.com/example/shop/actions/runs/1091/job/10911",
+          "minutes": 3.6666666666666665
+        }
+      ]
+    },
+    {
+      "type": "flaky",
+      "workflowName": "CI",
+      "title": "Fix the likely random failures of \"test\" in CI",
+      "advice": "10 runs failed and then passed on a re-run of the same commit, so the code was likely not the cause. Look for tests that depend on timing, order or the network.",
+      "minutesSaved": 109,
+      "evidence": [
+        {
+          "runId": 1001,
+          "url": "https://github.com/example/shop/actions/runs/1001/attempts/1",
+          "minutes": 12
+        },
+        {
+          "runId": 1007,
+          "url": "https://github.com/example/shop/actions/runs/1007/attempts/1",
+          "minutes": 12
+        },
+        {
+          "runId": 1013,
+          "url": "https://github.com/example/shop/actions/runs/1013/attempts/1",
+          "minutes": 12
+        },
+        {
+          "runId": 1002,
+          "url": "https://github.com/example/shop/actions/runs/1002/attempts/1",
+          "minutes": 11
+        },
+        {
+          "runId": 1008,
+          "url": "https://github.com/example/shop/actions/runs/1008/attempts/1",
+          "minutes": 11
+        },
+        {
+          "runId": 1011,
+          "url": "https://github.com/example/shop/actions/runs/1011/attempts/1",
+          "minutes": 11
+        },
+        {
+          "runId": 1003,
+          "url": "https://github.com/example/shop/actions/runs/1003/attempts/1",
+          "minutes": 10
+        },
+        {
+          "runId": 1006,
+          "url": "https://github.com/example/shop/actions/runs/1006/attempts/1",
+          "minutes": 10
+        },
+        {
+          "runId": 1012,
+          "url": "https://github.com/example/shop/actions/runs/1012/attempts/1",
+          "minutes": 10
+        },
+        {
+          "runId": 1021,
+          "url": "https://github.com/example/shop/actions/runs/1021/attempts/1",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "type": "setup",
+      "workflowName": "End-to-end",
+      "title": "Speed up the \"Install dependencies\" step in End-to-end",
+      "advice": "Setup like this likely only prepares the job, and takes a large part of it. If it downloads or builds the same things every time, cache them between runs. The estimate assumes that caching saves half of the setup time.",
+      "minutesSaved": 75.83333333333333,
+      "evidence": [
+        {
+          "runId": 1094,
+          "url": "https://github.com/example/shop/actions/runs/1094/job/10941",
+          "minutes": 4.333333333333333
+        }
+      ]
+    },
+    {
+      "type": "flaky",
+      "workflowName": "End-to-end",
+      "title": "Fix the likely random failures of \"checkout flow\" in End-to-end",
+      "advice": "5 runs failed and then passed on a re-run of the same commit, so the code was likely not the cause. Look for tests that depend on timing, order or the network.",
+      "minutesSaved": 66,
+      "evidence": [
+        {
+          "runId": 1004,
+          "url": "https://github.com/example/shop/actions/runs/1004/attempts/1",
+          "minutes": 14
+        },
+        {
+          "runId": 1010,
+          "url": "https://github.com/example/shop/actions/runs/1010/attempts/1",
+          "minutes": 14
+        },
+        {
+          "runId": 1005,
+          "url": "https://github.com/example/shop/actions/runs/1005/attempts/1",
+          "minutes": 13
+        },
+        {
+          "runId": 1014,
+          "url": "https://github.com/example/shop/actions/runs/1014/attempts/1",
+          "minutes": 13
+        },
+        {
+          "runId": 1009,
+          "url": "https://github.com/example/shop/actions/runs/1009/attempts/1",
+          "minutes": 12
+        }
+      ]
+    },
+    {
+      "type": "unneeded",
+      "workflowName": "CI",
+      "title": "Cancel outdated runs of CI",
+      "advice": "These runs kept going after a newer commit replaced them. Add a \"concurrency\" group with \"cancel-in-progress: true\" to the workflow file.",
+      "minutesSaved": 56,
+      "evidence": [
+        {
+          "runId": 1031,
+          "url": "https://github.com/example/shop/actions/runs/1031",
+          "minutes": 8
+        },
+        {
+          "runId": 1033,
+          "url": "https://github.com/example/shop/actions/runs/1033",
+          "minutes": 8
+        },
+        {
+          "runId": 1035,
+          "url": "https://github.com/example/shop/actions/runs/1035",
+          "minutes": 8
+        },
+        {
+          "runId": 1037,
+          "url": "https://github.com/example/shop/actions/runs/1037",
+          "minutes": 8
+        },
+        {
+          "runId": 1039,
+          "url": "https://github.com/example/shop/actions/runs/1039",
+          "minutes": 8
+        },
+        {
+          "runId": 1041,
+          "url": "https://github.com/example/shop/actions/runs/1041",
+          "minutes": 8
+        },
+        {
+          "runId": 1043,
+          "url": "https://github.com/example/shop/actions/runs/1043",
+          "minutes": 8
+        }
+      ]
+    }
+  ],
+  "flaky": {
+    "runs": [
+      {
+        "runId": 1001,
+        "commitSha": "sha-1001",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 12
+      },
+      {
+        "runId": 1002,
+        "commitSha": "sha-1002",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 11
+      },
+      {
+        "runId": 1003,
+        "commitSha": "sha-1003",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 10
+      },
+      {
+        "runId": 1004,
+        "commitSha": "sha-1004",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 14
+      },
+      {
+        "runId": 1005,
+        "commitSha": "sha-1005",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 13
+      },
+      {
+        "runId": 1006,
+        "commitSha": "sha-1006",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 10
+      },
+      {
+        "runId": 1007,
+        "commitSha": "sha-1007",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 12
+      },
+      {
+        "runId": 1008,
+        "commitSha": "sha-1008",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 11
+      },
+      {
+        "runId": 1009,
+        "commitSha": "sha-1009",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 12
+      },
+      {
+        "runId": 1010,
+        "commitSha": "sha-1010",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 14
+      },
+      {
+        "runId": 1011,
+        "commitSha": "sha-1011",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 11
+      },
+      {
+        "runId": 1012,
+        "commitSha": "sha-1012",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 10
+      },
+      {
+        "runId": 1013,
+        "commitSha": "sha-1013",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 12
+      },
+      {
+        "runId": 1014,
+        "commitSha": "sha-1014",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 13
+      },
+      {
+        "runId": 1021,
+        "commitSha": "sha-1021",
+        "failedAttempts": [
+          1
+        ],
+        "wastedMinutes": 10
+      }
+    ],
+    "totalWastedMinutes": 175,
+    "failedJobs": [
+      {
+        "workflowId": 1,
+        "workflowName": "CI",
+        "jobName": "test",
+        "count": 4,
+        "url": "https://github.com/example/shop/actions/runs/1001/job/10011"
+      },
+      {
+        "workflowId": 2,
+        "workflowName": "End-to-end",
+        "jobName": "checkout flow",
+        "count": 4,
+        "url": "https://github.com/example/shop/actions/runs/1004/job/10041"
+      },
+      {
+        "workflowId": 1,
+        "workflowName": "CI",
+        "jobName": "lint",
+        "count": 2,
+        "url": "https://github.com/example/shop/actions/runs/1003/job/10031"
+      }
+    ]
+  },
+  "unneeded": {
+    "runs": [
+      {
+        "runId": 1031,
+        "newerRunId": 1032,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1031",
+        "wastedMinutes": 8
+      },
+      {
+        "runId": 1033,
+        "newerRunId": 1034,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1033",
+        "wastedMinutes": 8
+      },
+      {
+        "runId": 1035,
+        "newerRunId": 1036,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1035",
+        "wastedMinutes": 8
+      },
+      {
+        "runId": 1037,
+        "newerRunId": 1038,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1037",
+        "wastedMinutes": 8
+      },
+      {
+        "runId": 1039,
+        "newerRunId": 1040,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1039",
+        "wastedMinutes": 8
+      },
+      {
+        "runId": 1041,
+        "newerRunId": 1042,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1041",
+        "wastedMinutes": 8
+      },
+      {
+        "runId": 1043,
+        "newerRunId": 1044,
+        "workflowId": 1,
+        "workflowName": "CI",
+        "url": "https://github.com/example/shop/actions/runs/1043",
+        "wastedMinutes": 8
+      }
+    ],
+    "totalWastedMinutes": 56
+  },
+  "setup": {
+    "flagged": [
+      {
+        "workflowId": 2,
+        "workflowName": "End-to-end",
+        "jobName": "test",
+        "stepName": "Install dependencies",
+        "medianSeconds": 260,
+        "shareOfJob": 0.3333333333333333,
+        "runId": 1094,
+        "exampleSeconds": 260,
+        "url": "https://github.com/example/shop/actions/runs/1094/job/10941"
+      },
+      {
+        "workflowId": 1,
+        "workflowName": "CI",
+        "jobName": "test",
+        "stepName": "Install dependencies",
+        "medianSeconds": 220,
+        "shareOfJob": 0.3333333333333333,
+        "runId": 1091,
+        "exampleSeconds": 220,
+        "url": "https://github.com/example/shop/actions/runs/1091/job/10911"
+      }
+    ],
+    "slowestSteps": [
+      {
+        "workflowId": 2,
+        "workflowName": "End-to-end",
+        "jobName": "test",
+        "stepName": "Run tests",
+        "medianSeconds": 468,
+        "shareOfJob": 0.6,
+        "runId": 1094,
+        "exampleSeconds": 468,
+        "url": "https://github.com/example/shop/actions/runs/1094/job/10941"
+      },
+      {
+        "workflowId": 1,
+        "workflowName": "CI",
+        "jobName": "test",
+        "stepName": "Run tests",
+        "medianSeconds": 396,
+        "shareOfJob": 0.6,
+        "runId": 1091,
+        "exampleSeconds": 396,
+        "url": "https://github.com/example/shop/actions/runs/1091/job/10911"
+      },
+      {
+        "workflowId": 2,
+        "workflowName": "End-to-end",
+        "jobName": "test",
+        "stepName": "Install dependencies",
+        "medianSeconds": 260,
+        "shareOfJob": 0.3333333333333333,
+        "runId": 1094,
+        "exampleSeconds": 260,
+        "url": "https://github.com/example/shop/actions/runs/1094/job/10941"
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "workflowId": 1,
+      "workflowName": "CI",
+      "runs": 65,
+      "successRate": 1,
+      "medianMinutes": 12,
+      "longestMinutes": 12,
+      "totalMinutes": 889
+    },
+    {
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "runs": 35,
+      "successRate": 1,
+      "medianMinutes": 14,
+      "longestMinutes": 14,
+      "totalMinutes": 556
+    }
+  ],
+  "timeline": [
+    {
+      "runId": 1001,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T08:30:00.000Z",
+      "minutes": 12,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1001/attempts/1"
+    },
+    {
+      "runId": 1001,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T08:50:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1001/attempts/2"
+    },
+    {
+      "runId": 1002,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T09:00:00.000Z",
+      "minutes": 11,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1002/attempts/1"
+    },
+    {
+      "runId": 1002,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T09:20:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1002/attempts/2"
+    },
+    {
+      "runId": 1003,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T09:30:00.000Z",
+      "minutes": 10,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1003/attempts/1"
+    },
+    {
+      "runId": 1003,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T09:50:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1003/attempts/2"
+    },
+    {
+      "runId": 1004,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T10:00:00.000Z",
+      "minutes": 14,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1004/attempts/1"
+    },
+    {
+      "runId": 1004,
+      "attempt": 2,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T10:20:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1004/attempts/2"
+    },
+    {
+      "runId": 1005,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T10:30:00.000Z",
+      "minutes": 13,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1005/attempts/1"
+    },
+    {
+      "runId": 1005,
+      "attempt": 2,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T10:50:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1005/attempts/2"
+    },
+    {
+      "runId": 1006,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T11:00:00.000Z",
+      "minutes": 10,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1006/attempts/1"
+    },
+    {
+      "runId": 1006,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T11:20:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1006/attempts/2"
+    },
+    {
+      "runId": 1007,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T11:30:00.000Z",
+      "minutes": 12,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1007/attempts/1"
+    },
+    {
+      "runId": 1007,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T11:50:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1007/attempts/2"
+    },
+    {
+      "runId": 1008,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T12:00:00.000Z",
+      "minutes": 11,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1008/attempts/1"
+    },
+    {
+      "runId": 1008,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T12:20:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1008/attempts/2"
+    },
+    {
+      "runId": 1009,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T12:30:00.000Z",
+      "minutes": 12,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1009/attempts/1"
+    },
+    {
+      "runId": 1009,
+      "attempt": 2,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T12:50:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1009/attempts/2"
+    },
+    {
+      "runId": 1010,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T13:00:00.000Z",
+      "minutes": 14,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1010/attempts/1"
+    },
+    {
+      "runId": 1010,
+      "attempt": 2,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T13:20:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1010/attempts/2"
+    },
+    {
+      "runId": 1011,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T13:30:00.000Z",
+      "minutes": 11,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1011/attempts/1"
+    },
+    {
+      "runId": 1011,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T13:50:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1011/attempts/2"
+    },
+    {
+      "runId": 1012,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T14:00:00.000Z",
+      "minutes": 10,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1012/attempts/1"
+    },
+    {
+      "runId": 1012,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T14:20:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1012/attempts/2"
+    },
+    {
+      "runId": 1013,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T14:30:00.000Z",
+      "minutes": 12,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1013/attempts/1"
+    },
+    {
+      "runId": 1013,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T14:50:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1013/attempts/2"
+    },
+    {
+      "runId": 1014,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T15:00:00.000Z",
+      "minutes": 13,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1014/attempts/1"
+    },
+    {
+      "runId": 1014,
+      "attempt": 2,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T15:20:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1014/attempts/2"
+    },
+    {
+      "runId": 1015,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T15:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1015/attempts/1"
+    },
+    {
+      "runId": 1016,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T16:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1016/attempts/1"
+    },
+    {
+      "runId": 1017,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T16:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1017/attempts/1"
+    },
+    {
+      "runId": 1018,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T17:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1018/attempts/1"
+    },
+    {
+      "runId": 1019,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T17:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1019/attempts/1"
+    },
+    {
+      "runId": 1020,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T18:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1020/attempts/1"
+    },
+    {
+      "runId": 1021,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T18:30:00.000Z",
+      "minutes": 10,
+      "result": "flaky",
+      "url": "https://github.com/example/shop/actions/runs/1021/attempts/1"
+    },
+    {
+      "runId": 1021,
+      "attempt": 2,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T18:50:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1021/attempts/2"
+    },
+    {
+      "runId": 1022,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T19:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1022/attempts/1"
+    },
+    {
+      "runId": 1023,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T19:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1023/attempts/1"
+    },
+    {
+      "runId": 1024,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T20:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1024/attempts/1"
+    },
+    {
+      "runId": 1025,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T20:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1025/attempts/1"
+    },
+    {
+      "runId": 1026,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T21:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1026/attempts/1"
+    },
+    {
+      "runId": 1027,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T21:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1027/attempts/1"
+    },
+    {
+      "runId": 1028,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T22:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1028/attempts/1"
+    },
+    {
+      "runId": 1029,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T22:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1029/attempts/1"
+    },
+    {
+      "runId": 1030,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-20T23:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1030/attempts/1"
+    },
+    {
+      "runId": 1031,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T23:30:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1031/attempts/1"
+    },
+    {
+      "runId": 1032,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-20T23:34:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1032/attempts/1"
+    },
+    {
+      "runId": 1033,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T00:00:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1033/attempts/1"
+    },
+    {
+      "runId": 1034,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T00:04:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1034/attempts/1"
+    },
+    {
+      "runId": 1035,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T00:30:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1035/attempts/1"
+    },
+    {
+      "runId": 1036,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T00:34:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1036/attempts/1"
+    },
+    {
+      "runId": 1037,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T01:00:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1037/attempts/1"
+    },
+    {
+      "runId": 1038,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T01:04:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1038/attempts/1"
+    },
+    {
+      "runId": 1039,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T01:30:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1039/attempts/1"
+    },
+    {
+      "runId": 1040,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T01:34:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1040/attempts/1"
+    },
+    {
+      "runId": 1041,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T02:00:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1041/attempts/1"
+    },
+    {
+      "runId": 1042,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T02:04:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1042/attempts/1"
+    },
+    {
+      "runId": 1043,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T02:30:00.000Z",
+      "minutes": 12,
+      "result": "outdated",
+      "url": "https://github.com/example/shop/actions/runs/1043/attempts/1"
+    },
+    {
+      "runId": 1044,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T02:34:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1044/attempts/1"
+    },
+    {
+      "runId": 1045,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T03:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1045/attempts/1"
+    },
+    {
+      "runId": 1046,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T03:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1046/attempts/1"
+    },
+    {
+      "runId": 1047,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T04:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1047/attempts/1"
+    },
+    {
+      "runId": 1048,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T04:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1048/attempts/1"
+    },
+    {
+      "runId": 1049,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T05:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1049/attempts/1"
+    },
+    {
+      "runId": 1050,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T05:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1050/attempts/1"
+    },
+    {
+      "runId": 1051,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T06:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1051/attempts/1"
+    },
+    {
+      "runId": 1052,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T06:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1052/attempts/1"
+    },
+    {
+      "runId": 1053,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T07:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1053/attempts/1"
+    },
+    {
+      "runId": 1054,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T07:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1054/attempts/1"
+    },
+    {
+      "runId": 1055,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T08:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1055/attempts/1"
+    },
+    {
+      "runId": 1056,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T08:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1056/attempts/1"
+    },
+    {
+      "runId": 1057,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T09:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1057/attempts/1"
+    },
+    {
+      "runId": 1058,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T09:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1058/attempts/1"
+    },
+    {
+      "runId": 1059,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T10:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1059/attempts/1"
+    },
+    {
+      "runId": 1060,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T10:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1060/attempts/1"
+    },
+    {
+      "runId": 1061,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T11:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1061/attempts/1"
+    },
+    {
+      "runId": 1062,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T11:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1062/attempts/1"
+    },
+    {
+      "runId": 1063,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T12:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1063/attempts/1"
+    },
+    {
+      "runId": 1064,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T12:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1064/attempts/1"
+    },
+    {
+      "runId": 1065,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T13:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1065/attempts/1"
+    },
+    {
+      "runId": 1066,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T13:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1066/attempts/1"
+    },
+    {
+      "runId": 1067,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T14:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1067/attempts/1"
+    },
+    {
+      "runId": 1068,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T14:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1068/attempts/1"
+    },
+    {
+      "runId": 1069,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T15:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1069/attempts/1"
+    },
+    {
+      "runId": 1070,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T15:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1070/attempts/1"
+    },
+    {
+      "runId": 1071,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T16:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1071/attempts/1"
+    },
+    {
+      "runId": 1072,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T16:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1072/attempts/1"
+    },
+    {
+      "runId": 1073,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T17:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1073/attempts/1"
+    },
+    {
+      "runId": 1074,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T17:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1074/attempts/1"
+    },
+    {
+      "runId": 1075,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T18:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1075/attempts/1"
+    },
+    {
+      "runId": 1076,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T18:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1076/attempts/1"
+    },
+    {
+      "runId": 1077,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T19:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1077/attempts/1"
+    },
+    {
+      "runId": 1078,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T19:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1078/attempts/1"
+    },
+    {
+      "runId": 1079,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T20:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1079/attempts/1"
+    },
+    {
+      "runId": 1080,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T20:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1080/attempts/1"
+    },
+    {
+      "runId": 1081,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T21:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1081/attempts/1"
+    },
+    {
+      "runId": 1082,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T21:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1082/attempts/1"
+    },
+    {
+      "runId": 1083,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T22:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1083/attempts/1"
+    },
+    {
+      "runId": 1084,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T22:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1084/attempts/1"
+    },
+    {
+      "runId": 1085,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-21T23:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1085/attempts/1"
+    },
+    {
+      "runId": 1086,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-21T23:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1086/attempts/1"
+    },
+    {
+      "runId": 1087,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T00:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1087/attempts/1"
+    },
+    {
+      "runId": 1088,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T00:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1088/attempts/1"
+    },
+    {
+      "runId": 1089,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-22T01:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1089/attempts/1"
+    },
+    {
+      "runId": 1090,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-22T01:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1090/attempts/1"
+    },
+    {
+      "runId": 1091,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T02:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1091/attempts/1"
+    },
+    {
+      "runId": 1092,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T02:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1092/attempts/1"
+    },
+    {
+      "runId": 1093,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T03:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1093/attempts/1"
+    },
+    {
+      "runId": 1094,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-22T03:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1094/attempts/1"
+    },
+    {
+      "runId": 1095,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-22T04:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1095/attempts/1"
+    },
+    {
+      "runId": 1096,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T04:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1096/attempts/1"
+    },
+    {
+      "runId": 1097,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T05:00:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1097/attempts/1"
+    },
+    {
+      "runId": 1098,
+      "attempt": 1,
+      "workflowId": 1,
+      "workflowName": "CI",
+      "startedAt": "2026-12-22T05:30:00.000Z",
+      "minutes": 12,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1098/attempts/1"
+    },
+    {
+      "runId": 1099,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-22T06:00:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1099/attempts/1"
+    },
+    {
+      "runId": 1100,
+      "attempt": 1,
+      "workflowId": 2,
+      "workflowName": "End-to-end",
+      "startedAt": "2026-12-22T06:30:00.000Z",
+      "minutes": 14,
+      "result": "passed",
+      "url": "https://github.com/example/shop/actions/runs/1100/attempts/1"
+    }
+  ]
+}
