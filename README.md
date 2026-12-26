@@ -10,9 +10,9 @@ PipelineDoctor reads the GitHub Actions history of a public project. It gives on
 
 ## Watch the video
 
-https://github.com/user-attachments/assets/951ebce9-3e88-41c0-803d-4ce68cdd721f
+[![Watch the video](docs/screenshots/video.jpg)](https://basha495.github.io/pipelinedoctor/demo.mp4)
 
-A 3-minute cartoon: Bo, a tired build, meets Pip, the doctor, and they show the real app. It has computer voices and captions. If the player does not appear, [watch it here](https://basha495.github.io/pipelinedoctor/demo.mp4) or [download it](docs/pipelinedoctor-demo.mp4?raw=true) (MP4, 17 MB).
+A 3-minute cartoon: Bo, a tired build, meets Pip, the doctor, and they show the real app. It has computer voices and captions. Click the picture to play it in your browser, or [download it](docs/pipelinedoctor-demo.mp4?raw=true) (MP4, 17 MB).
 
 ## The problem
 
@@ -230,5 +230,5 @@ Nothing in Code0's code was changed by hand. [CODE0_LOG.md](CODE0_LOG.md) has th
 ## More
 
 - [Design](docs/design.md) and [checks against real projects](docs/real-world-checks.md)
-- This repository is the cleaned-up final version. The step-by-step commits are in the [original repository](https://github.com/Basha495/pipeline-doctor/commits/main)
+- This repository is the cleaned-up final version. The step-by-step commits are in my original repository, which is private
 - Ideas came from these open source tools, without copying code: [gh-workflow-stats](https://github.com/fchimpan/gh-workflow-stats) (workflow statistics), [gha-doctor](https://github.com/linnea-bakshi/gha-doctor) (findings as fixes, a health score), [actions-timeline](https://github.com/Kesin11/actions-timeline) (builds as bars) and [test-eyes](https://github.com/practicajs/test-eyes) (a searchable table)

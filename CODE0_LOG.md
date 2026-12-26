@@ -6,12 +6,12 @@ Each entry names Claude Code’s supporting contribution so it remains distinct 
 
 | Task | Result | Commit |
 |---|---|---|
-| 1. Find random failures | `server/src/analysis/flakyService.js` | [`d7eacea`](https://github.com/Basha495/pipeline-doctor/commit/d7eacea) |
-| 2. Scan history route | `GET /api/projects/:owner/:name/scans` and 8 tests | [`904339b`](https://github.com/Basha495/pipeline-doctor/commit/904339b) |
-| 3. Health report | `client/src/components/HealthReport.jsx` | [`b348662`](https://github.com/Basha495/pipeline-doctor/commit/b348662) |
-| 4. Copy summary button | Code0 wrote `client/src/components/CopySummary.jsx` and its 9 tests | [`a88d1be`](https://github.com/Basha495/pipeline-doctor/commit/a88d1be) |
+| 1. Find random failures | `server/src/analysis/flakyService.js` | `d7eacea` |
+| 2. Scan history route | `GET /api/projects/:owner/:name/scans` and 8 tests | `904339b` |
+| 3. Health report | `client/src/components/HealthReport.jsx` | `b348662` |
+| 4. Copy summary button | Code0 wrote `client/src/components/CopySummary.jsx` and its 9 tests | `a88d1be` |
 
-The commits are in the [original repository](https://github.com/Basha495/pipeline-doctor), where the app was built. The test counts below are from the day of each task. The app has more tests now.
+The commits are in my original repository, where the app was built. It is private. The test counts below are from the day of each task. The app has more tests now.
 
 ## Setup, 24 Dec 2026 (not counted as a task)
 
